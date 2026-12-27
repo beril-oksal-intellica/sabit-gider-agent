@@ -5,3 +5,4 @@ __pycache__/
 data/*.db
 config/fixed_expenses.json
 output/*.xlsx
+config/ornek_giderler.xlsx
