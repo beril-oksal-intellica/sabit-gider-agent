@@ -46,6 +46,7 @@ INTENT.md, ilk dört adımdan sonra yazıldı.
 - 2. koşu 24/25: "sonra sor" denince agent tarihi kendisi seçti; kural sıkılaştırıldı.
 - 3. koşu 25/25.
 - README.md, AGENTS.md ve tek komutla başlatma (`run.ps1`) eklendi.
+- Açık sorun: Görev Zamanlayıcı ile bildirim görünmedi; elle çalıştırınca geliyor. Sonraya bırakıldı.
 
 ## Sırada
 - [ ] `run.ps1` ve Görev Zamanlayıcı komutunu dene

@@ -28,7 +28,7 @@ powershell -ExecutionPolicy Bypass -File run.ps1
 2. İsteğe bağlı: `config/gecmis_tutarlar.xlsx` (ad, tutar, donem) oluşturup `python -m src.db --gecmis` çalıştır.
 3. `python web.py` ile kullan. Rapor `output/` klasörüne yazılır.
 
-Her gün 10:00'da otomatik kontrol için (proje klasöründe):
+Otomatik günlük kontrol (deneysel; bir Windows bilgisayarda Görev Zamanlayıcı ile bildirim görünmedi, elle 'python notify.py' çalışıyor):
 
 ```powershell
 Register-ScheduledTask -TaskName SabitGider -Action (New-ScheduledTaskAction -Execute "$PWD\.venv\Scripts\pythonw.exe" -Argument "`"$PWD\notify.py`"" -WorkingDirectory "$PWD") -Trigger (New-ScheduledTaskTrigger -Daily -At 10:00) -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable)
