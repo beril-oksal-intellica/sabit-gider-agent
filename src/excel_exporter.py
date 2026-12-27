@@ -6,7 +6,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 
 MONEY = '#,##0.00 "TL"'
-COLORS = {"PAID": "C6EFCE", "OVERDUE": "FFC7CE", "IN_WINDOW": "FFEB9C",
+COLORS = {"PAID": "C6EFCE", "OVERDUE": "FFC7CE", "DUE": "FFEB9C",
           "SNOOZED": "DDEBF7", "SKIPPED": "D9D9D9"}
 
 

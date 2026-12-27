@@ -5,6 +5,10 @@ import sqlite3
 from datetime import date, datetime
 from pathlib import Path
 
+from openpyxl import load_workbook
+
+from .config import ROOT, load_config, slug
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS payments(
   expense_id      TEXT NOT NULL,
@@ -114,9 +118,39 @@ def seed_demo(db, cfg, ref, leave_unpaid=()):
                       payment_channel=expense["payment_channel"], notes="Sentetik demo verisi")
 
 
+def import_history(db, cfg, path):
+    """Geçmiş tutarları (ad, tutar, donem) ortalama hesabı için yükler; mevcut kaydı ezmez."""
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    rows = list(workbook.worksheets[0].iter_rows(values_only=True))
+    workbook.close()
+    header = [slug(c) for c in rows[0]]
+    expenses = {e["id"]: e for e in cfg["expenses"]}
+    added, unknown = 0, []
+    for values in rows[1:]:
+        if all(v is None for v in values):
+            continue
+        row = dict(zip(header, values))
+        expense = expenses.get(slug(row["ad"]))
+        if expense is None:
+            unknown.append(row["ad"])
+            continue
+        period = str(row["donem"]).strip()[:7]
+        if db.get(expense["id"], period) is None:
+            db.upsert(expense["id"], period, status="PAID", amount=float(row["tutar"]),
+                      notes="Geçmiş veri (tarih bilinmiyor)")
+            added += 1
+    return added, unknown
+
+
 if __name__ == "__main__":
     import sys
-    from .config import ROOT, load_config
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    if "--gecmis" in sys.argv:
+        added, unknown = import_history(Database(str(ROOT / "data" / "expenses.db")), load_config(),
+                                        ROOT / "config" / "gecmis_tutarlar.xlsx")
+        print(f"{added} geçmiş kayıt eklendi. Eşleşmeyen: {unknown or 'yok'}")
+        sys.exit()
 
     sys.stdout.reconfigure(encoding="utf-8")
     path = ROOT / "data" / "demo.db"

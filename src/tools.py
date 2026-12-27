@@ -40,7 +40,7 @@ class ExpenseTools:
             if target > due:
                 status = "OVERDUE"
             elif status != "SNOOZED":
-                status = "IN_WINDOW" if target >= start else "PENDING"
+                status = "DUE" if target >= start else "UPCOMING"
         return {
             "expense_id": expense["id"], "name": expense["name"], "category": expense["category"],
             "amount_type": expense["amount_type"], "expected_amount": expense["expected_amount"],
@@ -106,12 +106,14 @@ class ExpenseTools:
             anomaly = True
             warnings.append(f"Sabit tutar {expected:.2f} TL, girilen {amount:.2f} TL.")
         history = self.db.history(expense_id, period)
-        if not fixed and history:
-            average = sum(history) / len(history)
+        if not fixed:
+            # Geçmiş yoksa Excel'deki tahmini tutar referans alınır
+            average = sum(history) / len(history) if history else expected
+            label = "Geçmiş ortalama" if history else "Tahmini tutar"
             deviation = (amount - average) / average * 100
             if abs(deviation) > self.cfg["anomaly_threshold_pct"]:
                 anomaly = True
-                warnings.append(f"Geçmiş ortalama {average:.2f} TL, girilen {amount:.2f} TL ({deviation:+.1f}%).")
+                warnings.append(f"{label} {average:.2f} TL, girilen {amount:.2f} TL ({deviation:+.1f}%).")
 
         key = (expense_id, period, amount)
         if warnings:
