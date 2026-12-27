@@ -1,7 +1,5 @@
 # INTENT: Sabit Gider Takip Agentı
 
-> Taslak: onayımı bekliyor.
-
 ## Problem
 Düzenli aylık faturalarımı ve ödemelerimi yapmayı bazen unutuyorum.
 

@@ -48,6 +48,7 @@ def main():
                 break
             time.sleep(0.25)
     send_toast(text, f"http://127.0.0.1:{port}/")
+    time.sleep(10)
 
 
 if __name__ == "__main__":
