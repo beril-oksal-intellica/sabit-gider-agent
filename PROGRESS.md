@@ -40,6 +40,13 @@ INTENT.md, ilk dört adımdan sonra yazıldı.
 - Denemede görüldü: cevaplarda bazen ham Markdown ve henüz başlamamış giderler çıkıyordu. System prompt'a iki kural eklendi.
 - Bildirim ve sohbet sayfası Windows'ta denendi, çalışıyor.
 
+## 27 Aralık: Testler, değerlendirme, belgeler
+- 8 kural testi (pytest) geçti.
+- 25 senaryoluk değerlendirme. 1. koşu 24/25: liste sorgusu gereksiz giderleri de yazdı; prompt kuralı eklendi.
+- 2. koşu 24/25: "sonra sor" denince agent tarihi kendisi seçti; kural sıkılaştırıldı.
+- 3. koşu 25/25.
+- README.md, AGENTS.md ve tek komutla başlatma (`run.ps1`) eklendi.
+
 ## Sırada
-- [ ] Testler ve evaluation
-- [ ] README.md, AGENTS.md, video demo, repoyu public yapma, form
+- [ ] `run.ps1` ve Görev Zamanlayıcı komutunu dene
+- [ ] Video demo, repoyu public yapma, teslim formu
