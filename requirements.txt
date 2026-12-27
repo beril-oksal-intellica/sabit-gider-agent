@@ -3,3 +3,4 @@ python-dotenv
 requests
 pytest
 openai
+winotify; sys_platform == "win32"

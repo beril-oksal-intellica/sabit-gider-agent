@@ -31,8 +31,15 @@ INTENT.md, ilk dört adımdan sonra yazıldı.
 - Proje OneDrive içindeydi: kullanıcı klasörüne taşındı.
 - İlk `git push` tarayıcı onayında takıldı: işlem iptal edilip tekrarlandı.
 
+## 27 Aralık: Agent, bildirim ve sohbet sayfası
+- `agent.py`: Gemini ile araç çağırma döngüsü (OpenAI uyumlu API). Terminalde denendi.
+- Gemini 503 hatası verdi; model `gemini-3.5-flash-lite` olarak değiştirildi. Bağlantı testi ve sonraki denemeler başarılı.
+- Denemede görüldü: kanal söylenmeyince varsayılan kullanılıyor. Agent artık bunu belirtiyor.
+- Denemede görüldü: tanımsız gider (pilates) kaydedilmiyor. Yeni gider Excel'e elle ekleniyor.
+- Windows bildirimi (`notify.py`) ve yerel sohbet sayfası (`web.py`) eklendi.
+- Denemede görüldü: cevaplarda bazen ham Markdown ve henüz başlamamış giderler çıkıyordu. System prompt'a iki kural eklendi.
+- Bildirim ve sohbet sayfası Windows'ta denendi, çalışıyor.
+
 ## Sırada
-- [ ] Agent ve system prompt (Gemini)
-- [ ] Bildirim ve sohbet sayfası
 - [ ] Testler ve evaluation
 - [ ] README.md, AGENTS.md, video demo, repoyu public yapma, form
